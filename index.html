@@ -1,0 +1,1606 @@
+<!DOCTYPE html by LMX>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Comidas Rápidas el Chino – Hamburguesas, Perros Calientes, Salchipapas y más en Barranquilla. Domicilios, para llevar y servicio en el lugar." />
+  <meta name="keywords" content="comidas rápidas barranquilla, hamburguesas, perros calientes, salchipapas, domicilios barranquilla, el chino" />
+  <meta name="author" content="Comidas Rápidas el Chino" />
+  <title>Comidas Rápidas | Barranquilla</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --clr-bg:        #0d0d0d;
+      --clr-surface:   #161616;
+      --clr-card:      #1e1e1e;
+      --clr-yellow:    #FFD200;
+      --clr-orange:    #FF6B00;
+      --clr-red:       #E8001A;
+      --clr-white:     #F5F0E8;
+      --clr-gray:      #8a8a8a;
+      --clr-border:    #2a2a2a;
+      --ff-display:    'Bebas Neue', sans-serif;
+      --ff-body:       'Outfit', sans-serif;
+      --radius:        12px;
+      --radius-lg:     20px;
+      --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--clr-bg);
+      color: var(--clr-white);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--clr-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--clr-orange); border-radius: 3px; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .section-tag {
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-yellow);
+      background: rgba(255,210,0,0.1);
+      border: 1px solid rgba(255,210,0,0.25);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--clr-white);
+    }
+    .section-title span { color: var(--clr-yellow); }
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--clr-gray);
+      max-width: 560px;
+      margin-top: 12px;
+    }
+    section { padding: 100px 0; }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 20px;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: var(--clr-white);
+    }
+    .nav-logo span { color: var(--clr-yellow); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--clr-gray);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--clr-yellow); }
+    .nav-cta {
+      background: var(--clr-yellow);
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--clr-orange); color: var(--clr-white); }
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-white);
+      transition: var(--transition);
+    }
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 72px 0 0 0;
+      background: rgba(13,13,13,0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .mobile-menu.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .mobile-menu a {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--clr-white);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--clr-yellow); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(255,107,0,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(232,0,26,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255,210,0,0.08) 0%, transparent 50%),
+        #0d0d0d;
+    }
+    /* Animated grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,210,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,210,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Abstract food shapes */
+    .hero-deco {
+      position: absolute;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,0,0.2) 0%, rgba(255,210,0,0.08) 40%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .hero-deco-2 {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,210,0,0.12);
+      animation: spin-slow 20s linear infinite;
+    }
+    .hero-deco-2::before {
+      content: '';
+      position: absolute;
+      top: -8px; left: -8px; right: -8px; bottom: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,107,0,0.15);
+    }
+    /* Big emoji food icons floating */
+    .food-float {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.15;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .food-float:nth-child(1) { top: 15%; right: 8%;  animation-delay: 0s; }
+    .food-float:nth-child(2) { top: 65%; right: 18%; animation-delay: 1.5s; }
+    .food-float:nth-child(3) { top: 30%; right: 35%; animation-delay: 3s; }
+    .food-float:nth-child(4) { top: 75%; right: 5%;  animation-delay: 0.8s; }
+    .food-float:nth-child(5) { top: 10%; right: 28%; animation-delay: 2.2s; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 120px 20px 80px;
+      margin: 0 auto 0 calc((100vw - 1180px)/2);
+    }
+    @media (max-width: 1220px) { .hero-content { margin: 0 20px; } }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,210,0,0.1);
+      border: 1px solid rgba(255,210,0,0.3);
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-yellow);
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--clr-yellow);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(4rem, 10vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--clr-white);
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease 0.15s both;
+    }
+    .hero-title .line-accent { color: var(--clr-yellow); display: block; }
+    .hero-title .line-stroke {
+      -webkit-text-stroke: 2px var(--clr-orange);
+      color: transparent;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--clr-gray);
+      max-width: 480px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.45s both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--clr-yellow);
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 0 40px rgba(255,210,0,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--clr-orange);
+      color: var(--clr-white);
+      box-shadow: 0 0 60px rgba(255,107,0,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--clr-white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      padding: 15px 28px;
+      border-radius: 50px;
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--clr-yellow);
+      color: var(--clr-yellow);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--clr-border);
+      animation: fadeUp 0.6s ease 0.6s both;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2.5rem;
+      color: var(--clr-yellow);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--clr-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--clr-surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      aspect-ratio: 1;
+      max-width: 460px;
+    }
+    .about-card-main {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255,107,0,0.25), rgba(255,210,0,0.1));
+      border: 1px solid rgba(255,107,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,210,0,0.1), transparent 60%);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--clr-yellow);
+      color: #0d0d0d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      text-align: center;
+      line-height: 1.1;
+      border: 4px solid var(--clr-bg);
+      animation: spin-slow 15s linear infinite;
+    }
+    .about-text .section-subtitle { max-width: 100%; }
+    .about-list {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--clr-gray);
+    }
+    .about-list li .icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,210,0,0.1);
+      border: 1px solid rgba(255,210,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--clr-bg); }
+    .menu-header { text-align: center; margin-bottom: 60px; }
+    .menu-header .section-subtitle { margin: 12px auto 0; }
+    .menu-tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid var(--clr-border);
+      background: transparent;
+      color: var(--clr-gray);
+      font-family: var(--ff-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.04em;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--clr-yellow);
+      color: #0d0d0d;
+      border-color: var(--clr-yellow);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      border-color: rgba(255,210,0,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,210,0,0.1);
+    }
+    .menu-card-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      background: linear-gradient(135deg, #1e1e1e, #282828);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(transparent, var(--clr-card));
+    }
+    .menu-card-body { padding: 20px; }
+    .menu-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 6px;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--clr-gray);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-card-price {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      color: var(--clr-yellow);
+      letter-spacing: 0.03em;
+    }
+    .menu-card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(255,210,0,0.1);
+      color: var(--clr-yellow);
+      border: 1px solid rgba(255,210,0,0.2);
+    }
+    .menu-card-tag.hot {
+      background: rgba(232,0,26,0.1);
+      color: var(--clr-red);
+      border-color: rgba(232,0,26,0.2);
+    }
+    .menu-card-tag.popular {
+      background: rgba(255,107,0,0.1);
+      color: var(--clr-orange);
+      border-color: rgba(255,107,0,0.2);
+    }
+
+    /* Hidden menu items */
+    .menu-card[data-cat]:not([data-cat="all"]) { display: none; }
+    .menu-card.visible { display: block; }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--clr-surface); }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header .section-subtitle { margin: 12px auto 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-yellow), var(--clr-orange));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .service-card:hover { border-color: rgba(255,210,0,0.3); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .service-name {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--clr-white);
+      margin-bottom: 10px;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--clr-gray); line-height: 1.6; }
+
+    /* ===== REVIEWS ===== */
+    #reviews { background: var(--clr-bg); }
+    .reviews-header { margin-bottom: 60px; }
+    .rating-hero {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding: 36px;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+    }
+    .rating-big {
+      font-family: var(--ff-display);
+      font-size: 5rem;
+      color: var(--clr-yellow);
+      line-height: 1;
+    }
+    .stars { font-size: 1.4rem; margin-bottom: 4px; }
+    .reviews-count { font-size: 0.85rem; color: var(--clr-gray); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      border-color: rgba(255,210,0,0.25);
+      transform: translateY(-4px);
+    }
+    .review-stars { font-size: 1rem; margin-bottom: 14px; }
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--clr-gray);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-yellow), var(--clr-orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #0d0d0d;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.9rem; font-weight: 600; color: var(--clr-white); }
+    .review-date { font-size: 0.78rem; color: var(--clr-gray); }
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ===== LOCATION ===== */
+    #location { background: var(--clr-surface); }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .map-wrapper {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--clr-border);
+      aspect-ratio: 1;
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hours-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .hours-title {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      color: var(--clr-yellow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--clr-border);
+      font-size: 0.9rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--clr-gray); }
+    .hours-time { color: var(--clr-white); font-weight: 600; }
+    .hours-time.late { color: var(--clr-orange); }
+    .open-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 200, 83, 0.1);
+      border: 1px solid rgba(0, 200, 83, 0.25);
+      color: #00c853;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .open-now .pulse {
+      width: 8px; height: 8px;
+      background: #00c853;
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--clr-bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .contact-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      border-color: rgba(255,210,0,0.3);
+      transform: translateY(-4px);
+    }
+    .contact-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(255,210,0,0.1);
+      border: 1px solid rgba(255,210,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--clr-gray);
+    }
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--clr-white);
+    }
+    .contact-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clr-yellow);
+      transition: color var(--transition);
+    }
+    .contact-action:hover { color: var(--clr-orange); }
+
+    .whatsapp-cta {
+      margin-top: 56px;
+      padding: 56px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(37,211,102,0.05));
+      border: 1px solid rgba(37,211,102,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .whatsapp-cta-text h3 {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      color: var(--clr-white);
+      margin-bottom: 8px;
+    }
+    .whatsapp-cta-text p { color: var(--clr-gray); font-size: 0.95rem; }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 18px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 0 40px rgba(37,211,102,0.3);
+      white-space: nowrap;
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      box-shadow: 0 0 60px rgba(37,211,102,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+    .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+    .footer-brand p { font-size: 0.88rem; color: var(--clr-gray); line-height: 1.7; max-width: 240px; }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--clr-yellow);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li { font-size: 0.88rem; color: var(--clr-gray); }
+    .footer-col ul li a:hover { color: var(--clr-yellow); }
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--clr-gray); }
+    .footer-bottom span { color: var(--clr-yellow); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+      50%       { transform: translateY(-50%) scale(1.05); opacity: 0.8; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes spin-slow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-visual { max-width: 100%; aspect-ratio: 16/9; }
+      .about-card-main { font-size: 7rem; }
+      .reviews-layout { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .nav-links, .nav-cta { display: none; }
+      .burger { display: flex; }
+      .hero-deco, .hero-deco-2 { display: none; }
+      .services-grid { grid-template-columns: 1fr; gap: 16px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .whatsapp-cta { flex-direction: column; padding: 36px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">El <span>Chino</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#reviews">Reseñas</a></li>
+        <li><a href="#location">Ubicación</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <a href="https://wa.me/573106501808?text=Hola!%20Quiero%20hacer%20un%20pedido%20🍔" target="_blank" rel="noopener" class="nav-cta">Pedir Ahora</a>
+      <button class="burger" id="burger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about"    onclick="closeMobile()">Nosotros</a>
+    <a href="#menu"     onclick="closeMobile()">Menú</a>
+    <a href="#services" onclick="closeMobile()">Servicios</a>
+    <a href="#reviews"  onclick="closeMobile()">Reseñas</a>
+    <a href="#location" onclick="closeMobile()">Ubicación</a>
+    <a href="#contact"  onclick="closeMobile()">Contacto</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-deco-2"></div>
+
+    <!-- Floating food emojis -->
+    <span class="food-float">🍔</span>
+    <span class="food-float">🌽</span>
+    <span class="food-float">🌭</span>
+    <span class="food-float">🍟</span>
+    <span class="food-float">🥤</span>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Barranquilla, Colombia
+      </div>
+
+      <h1 class="hero-title">
+        <span>Comidas</span>
+        <span class="line-accent">Rápidas</span>
+        <span class="line-stroke">El Chino</span>
+      </h1>
+
+      <p class="hero-desc">
+        El sabor de la calle que te conquista desde el primer bocado.
+        Hamburguesas, perros, salchipapas y más — directo a tu mesa o a tu puerta.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/573106501808?text=Hola!%20Quiero%20hacer%20un%20pedido%20🍔" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir por WhatsApp
+        </a>
+        <a href="#menu" class="btn-secondary">
+          Ver Menú
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.2⭐</div>
+          <div class="stat-label">Valoración Google</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">34+</div>
+          <div class="stat-label">Reseñas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Formas de servicio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-card-main">
+            🍔
+            <div class="about-badge">DESDE<br>BCQ</div>
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-2">
+          <span class="section-tag">Quiénes Somos</span>
+          <h2 class="section-title">El sabor del<br>barrio <span>en cada</span><br>bocado</h2>
+          <p class="section-subtitle">
+            Comidas Rápidas el Chino es un punto de referencia en el suroccidente de Barranquilla.
+            Somos ese lugar de confianza al que vuelves por el sabor auténtico, el servicio ágil
+            y los precios justos. Comida de calle elevada — hecha con cariño desde el corazón de la ciudad.
+          </p>
+          <ul class="about-list">
+            <li>
+              <span class="icon">🏠</span>
+              <span>Ubicados en la Cra. 36 #87-50, Suroccidente de Barranquilla</span>
+            </li>
+            <li>
+              <span class="icon">⚡</span>
+              <span>Servicio rápido sin sacrificar sabor ni calidad</span>
+            </li>
+            <li>
+              <span class="icon">🌟</span>
+              <span>Valorados con 4.2 estrellas por nuestros clientes</span>
+            </li>
+            <li>
+              <span class="icon">🚀</span>
+              <span>Domicilios, para llevar y servicio en el lugar</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <span class="section-tag">Nuestro Menú</span>
+        <h2 class="section-title">Elige tu <span>favorito</span></h2>
+        <p class="section-subtitle">Preparado al momento con los mejores ingredientes — rápido, sabroso y directo al gusto.</p>
+      </div>
+
+      <div class="menu-tabs reveal">
+        <button class="tab-btn active" onclick="filterMenu('all', this)">Todo</button>
+        <button class="tab-btn" onclick="filterMenu('burger', this)">🍔 Hamburguesas</button>
+        <button class="tab-btn" onclick="filterMenu('hotdog', this)">🌭 Perros Calientes</button>
+        <button class="tab-btn" onclick="filterMenu('salchi', this)">🍟 Salchipapas</button>
+        <button class="tab-btn" onclick="filterMenu('desgranado', this)">🌽 Desgranados</button>
+        <button class="tab-btn" onclick="filterMenu('combo', this)">🎉 Combos</button>
+        <button class="tab-btn" onclick="filterMenu('drink', this)">🥤 Bebidas</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- HAMBURGUESAS -->
+        <div class="menu-card visible" data-cat="burger">
+          <div class="menu-card-img">🍔</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Hamburguesa Clásica</div>
+            <div class="menu-card-desc">Carne a la plancha, lechuga, tomate, queso cheddar y salsa especial de la casa.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $8k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="burger">
+          <div class="menu-card-img">🍔</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Hamburguesa Doble</div>
+            <div class="menu-card-desc">Doble carne, doble queso, cebolla caramelizada y mostaza artesanal. La favorita.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $13k</span>
+              <span class="menu-card-tag hot">Hot 🔥</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="burger">
+          <div class="menu-card-img">🍔</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Hamburguesa Especial</div>
+            <div class="menu-card-desc">Ingredientes del chef — bacon, huevo, aguacate y salsa BBQ. Experiencia completa.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $16k</span>
+              <span class="menu-card-tag">Chef</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOT DOGS -->
+        <div class="menu-card visible" data-cat="hotdog">
+          <div class="menu-card-img">🌭</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Perro Sencillo</div>
+            <div class="menu-card-desc">Salchicha jumbo en pan suave con salsas a elección. Clásico irresistible.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $6k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="hotdog">
+          <div class="menu-card-img">🌭</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Perro con Todo</div>
+            <div class="menu-card-desc">Salchicha, queso fundido, piña, papas fritas encima y todas las salsas. El rey.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $10k</span>
+              <span class="menu-card-tag hot">Hot 🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALCHIPAPAS -->
+        <div class="menu-card visible" data-cat="salchi">
+          <div class="menu-card-img">🍟</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Salchipapa Personal</div>
+            <div class="menu-card-desc">Papas fritas crujientes con rodajas de salchicha y salsas a elección.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $7k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="salchi">
+          <div class="menu-card-img">🍟</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Salchipapa Especial</div>
+            <div class="menu-card-desc">Versión grande con queso fundido, bacon y salsa del Chino. Para compartir.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $12k</span>
+              <span class="menu-card-tag">Grande</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESGRANADOS -->
+        <div class="menu-card visible" data-cat="desgranado">
+          <div class="menu-card-img">🌽</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Chuzo Desgranado</div>
+            <div class="menu-card-desc">Maíz desgranado de la mazorca, mantequilla, queso y sal al gusto. Tradición.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $6k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="desgranado">
+          <div class="menu-card-img">🌽</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Mazorcada Especial</div>
+            <div class="menu-card-desc">Mazorca entera a la plancha con mantequilla de ajo, queso parmesano y limón.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $8k</span>
+              <span class="menu-card-tag">Especial</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMBOS -->
+        <div class="menu-card visible" data-cat="combo">
+          <div class="menu-card-img">🎉</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Combo 1 – El Básico</div>
+            <div class="menu-card-desc">Hamburguesa clásica + salchipapa personal + gaseosa. El combo imbatible.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $18k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="combo">
+          <div class="menu-card-img">🎊</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Combo 2 – El Completo</div>
+            <div class="menu-card-desc">Perro con todo + salchipapa especial + jugo natural. Satisfacción total.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $22k</span>
+              <span class="menu-card-tag hot">Hot 🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="menu-card visible" data-cat="drink">
+          <div class="menu-card-img">🥤</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Gaseosas</div>
+            <div class="menu-card-desc">Coca-Cola, Pepsi, Sprite, Manzana y más marcas frías al instante.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $3k</span>
+              <span class="menu-card-tag">Frío</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card visible" data-cat="drink">
+          <div class="menu-card-img">🧃</div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Jugos Naturales</div>
+            <div class="menu-card-desc">Mango, maracuyá, lulo, guanábana — frescos y naturales cada noche.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">Desde $4k</span>
+              <span class="menu-card-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-tag">Cómo Pedimos</span>
+        <h2 class="section-title">Tu <span>comodidad</span>,<br>nuestro compromiso</h2>
+        <p class="section-subtitle">Tres formas de disfrutar el sabor del Chino sin complicaciones.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-icon">🪑</span>
+          <div class="service-name">En el Local</div>
+          <p class="service-desc">Ven, siéntate y disfruta tu pedido en un ambiente relajado y con buena energía.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-icon">🛍️</span>
+          <div class="service-name">Para Llevar</div>
+          <p class="service-desc">Haz tu pedido, pásalo a recoger y llévate tu comida favorita a donde quieras.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-icon">🛵</span>
+          <div class="service-name">A Domicilio</div>
+          <p class="service-desc">Pedilo por WhatsApp y lo llevamos hasta tu puerta. Rápido y caliente garantizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-layout">
+        <div class="reveal">
+          <span class="section-tag">Reseñas</span>
+          <h2 class="section-title">Lo que<br>dice<br><span>la gente</span></h2>
+          <div class="rating-hero">
+            <div class="rating-big">4.2</div>
+            <div>
+              <div class="stars">⭐⭐⭐⭐✨</div>
+              <div class="reviews-count">34 reseñas verificadas en Google Maps</div>
+            </div>
+          </div>
+        </div>
+        <div class="reviews-grid reveal reveal-delay-1">
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"Las hamburguesas están buenísimas, la carne siempre fresca y las salsas son únicas. Voy seguido y nunca me defrauda. El servicio es muy rápido."</p>
+            <div class="review-author">
+              <div class="review-avatar">JP</div>
+              <div>
+                <div class="review-name">Juan Pablo M.</div>
+                <div class="review-date">Hace 2 semanas</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"El perro con todo es una delicia total. Me encanta que sea económico y tan sabroso. Es el punto de snack del barrio sin duda. ¡100% recomendado!"</p>
+            <div class="review-author">
+              <div class="review-avatar">LG</div>
+              <div>
+                <div class="review-name">Laura Gómez</div>
+                <div class="review-date">Hace 1 mes</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐</div>
+            <p class="review-text">"Muy buen precio y sabor. Las salchipapas están crujientes y con buena cantidad. El domicilio llegó rápido y la comida llegó caliente. Volveré."</p>
+            <div class="review-author">
+              <div class="review-avatar">CR</div>
+              <div>
+                <div class="review-name">Carlos Rincón</div>
+                <div class="review-date">Hace 3 semanas</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"Los chuzos desgranados son un must. Sabor de barrio auténtico, atención amable y local limpio. Perfecto para cerrar la noche con los amigos."</p>
+            <div class="review-author">
+              <div class="review-avatar">AM</div>
+              <div>
+                <div class="review-name">Andrea Martínez</div>
+                <div class="review-date">Hace 5 días</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION ===== -->
+  <section id="location">
+    <div class="container">
+      <div class="location-grid">
+        <div class="reveal">
+          <span class="section-tag">Ubicación</span>
+          <h2 class="section-title">Encuéntranos<br>en <span>Barranquilla</span></h2>
+          <p class="section-subtitle">Estamos en el Suroccidente, fácil de llegar y con zona para estacionar.</p>
+
+          <div class="open-now" id="openStatus" style="margin-top: 28px;">
+            <span class="pulse"></span>
+            <span id="openText">Verificando horario...</span>
+          </div>
+
+          <div class="hours-card" style="margin-top: 0;">
+            <div class="hours-title">🕐 Horario de Atención</div>
+            <div class="hours-row">
+              <span class="hours-day">Lunes – Miércoles</span>
+              <span class="hours-time">3:00 PM – 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Jueves</span>
+              <span class="hours-time late">3:00 PM – 11:30 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Viernes – Domingo</span>
+              <span class="hours-time late">3:00 PM – 12:00 AM</span>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <div class="hours-title">📍 Dirección</div>
+            <p style="color: var(--clr-gray); font-size: 0.9rem; line-height: 1.7;">
+              Cra. 36 #87-50, Suroccidente<br>
+              Barranquilla, Atlántico, Colombia
+            </p>
+            <a href="https://maps.google.com/?q=10.9811127,-74.8319631" target="_blank" rel="noopener"
+               style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--clr-yellow);">
+              Ver en Google Maps
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="map-wrapper reveal reveal-delay-2">
+          <iframe
+            title="Ubicación Comidas Rápidas el Chino"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1152.879529402242!2d-74.83388033390007!3d10.980023183254449!2m3!1f349.4033180354848!2f5.666997070810905!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x8ef42ce0c0dddd43%3A0xf5b8614c7c3efd70!2sCra.%2036%20%2387-50%2C%20Suroccidente%2C%20Barranquilla%2C%20Atl%C3%A1ntico!5e1!3m2!1ses-419!2sco!4v1779167338604!5m2!1ses-419!2sco"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal" style="margin-bottom: 60px;">
+        <span class="section-tag">Contáctanos</span>
+        <h2 class="section-title">Hablemos y<br><span>hacemos tu pedido</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Teléfono</div>
+            <div class="contact-value">+57 310 6501808</div>
+          </div>
+          <a href="tel:+573106501808" class="contact-action">
+            Llamar ahora
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value">+57 310 6501808</div>
+          </div>
+          <a href="https://wa.me/573106501808?text=Hola!%20Quiero%20hacer%20un%20pedido%20🍔" target="_blank" rel="noopener" class="contact-action">
+            Abrir WhatsApp
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Dirección</div>
+            <div class="contact-value">Cra. 36 #87-50, Suroccidente, Barranquilla</div>
+          </div>
+          <a href="https://maps.google.com/?q=10.9811127,-74.8319631" target="_blank" rel="noopener" class="contact-action">
+            Ver mapa
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="whatsapp-cta reveal">
+        <div class="whatsapp-cta-text">
+          <h3>¿Listo para pedir? 🍔</h3>
+          <p>Escríbenos por WhatsApp y te atendemos al instante. Pedidos a domicilio, para llevar o reservar tu mesa.</p>
+        </div>
+        <a href="https://wa.me/573106501808?text=Hola!%20Quiero%20hacer%20un%20pedido%20🍔" target="_blank" rel="noopener" class="btn-whatsapp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir por WhatsApp ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-logo">El <span>Chino</span></span>
+          <p>Comida rápida de barrio con sabor auténtico en el corazón del Suroccidente de Barranquilla.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menú</h4>
+          <ul>
+            <li>🍔 Hamburguesas</li>
+            <li>🌭 Perros Calientes</li>
+            <li>🍟 Salchipapas</li>
+            <li>🌽 Desgranados</li>
+            <li>🎉 Combos</li>
+            <li>🥤 Bebidas</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Horarios</h4>
+          <ul>
+            <li>Lun – Mié: 3PM – 10PM</li>
+            <li>Jue: 3PM – 11:30PM</li>
+            <li>Vie – Dom: 3PM – 12AM</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+573106501808">+57 310 6501808</a></li>
+            <li>Cra. 36 #87-50</li>
+            <li>Suroccidente, Barranquilla</li>
+            <li>Atlántico, Colombia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <span>Comidas Rápidas el Chino</span>. Todos los derechos reservados.</p>
+        <p>Hecho con <span>❤️</span> en Barranquilla</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ── Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ── Menu filter
+    function filterMenu(cat, btn) {
+      // Update active tab
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Show/hide cards
+      document.querySelectorAll('.menu-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.add('visible');
+          card.style.display = '';
+        } else {
+          card.classList.remove('visible');
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ── Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Open status (Colombia time UTC-5)
+    function checkOpenStatus() {
+      const now = new Date();
+      // Convert to UTC-5 (Colombia)
+      const utcOffset = now.getTimezoneOffset();
+      const colTime = new Date(now.getTime() - (utcOffset + 300) * 60000);
+      const day   = colTime.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
+      const hour  = colTime.getHours();
+      const min   = colTime.getMinutes();
+      const time  = hour + min / 60;
+
+      // Opening at 15:00 (3 PM)
+      const opens = 15;
+      // Closing hours
+      let closes;
+      if (day >= 1 && day <= 3) closes = 22;       // Mon-Wed 10 PM
+      else if (day === 4)        closes = 23.5;     // Thu  11:30 PM
+      else                       closes = 24;       // Fri-Sun 12 AM (midnight = next day 0:00)
+
+      const statusEl = document.getElementById('openStatus');
+      const textEl   = document.getElementById('openText');
+
+      if (time >= opens && time < closes) {
+        statusEl.style.background = 'rgba(0,200,83,0.1)';
+        statusEl.style.borderColor = 'rgba(0,200,83,0.25)';
+        statusEl.style.color = '#00c853';
+        textEl.textContent = 'Abierto ahora';
+      } else {
+        statusEl.style.background = 'rgba(232,0,26,0.1)';
+        statusEl.style.borderColor = 'rgba(232,0,26,0.25)';
+        statusEl.style.color = 'var(--clr-red)';
+        statusEl.querySelector('.pulse').style.background = 'var(--clr-red)';
+        textEl.textContent = 'Cerrado ahora — Abre a las 3:00 PM';
+      }
+    }
+    checkOpenStatus();
+  </script>
+
+</body>
+</html>
